@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Bangles | Exquisite Handcrafted Bangles</title>
+    <style>
+        /* Global Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #333333;
+            line-height: 1.6;
+        }
+
+        /* Invitation / Announcement Bar */
+        .invitation-bar {
+            background: linear-gradient(135deg, #d4af37, #aa7c11);
+            color: #ffffff;
+            text-align: center;
+            padding: 8px 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* Navigation Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 10%;
+            border-bottom: 1px solid #eaeaea;
+            position: sticky;
+            top: 0;
+            background-color: #ffffff;
+            z-index: 1000;
+        }
+
+        .logo h1 {
+            color: #aa7c11;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #444444;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #aa7c11;
+        }
+
+        /* Clickable Phone Number Styling */
+        .contact-btn {
+            background-color: #aa7c11;
+            color: #ffffff !important;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .contact-btn:hover {
+            background-color: #333333;
+            color: #ffffff !important;
+        }
+
+        /* Hero / Fashion Section */
+        .hero {
+            text-align: center;
+            padding: 80px 10%;
+            background: radial-gradient(circle, #fbfbfb 0%, #ffffff 100%);
+        }
+
+        .hero h2 {
+            font-size: 2.8rem;
+            color: #222222;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #666666;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        /* Collection / Bangles Grid Section */
+        .collection-section {
+            padding: 60px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            color: #222222;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: #aa7c11;
+            margin: 10px auto 0;
+        }
+
+        .bangles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .bangle-card {
+            background: #ffffff;
+            border: 1px solid #eeeeee;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .bangle-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        /* Bangle Color Placeholder Blocks */
+        .bangle-image-placeholder {
+            width: 100%;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Colorful Background Variations */
+        .bg-royal-gold { background: linear-gradient(45deg, #ffd700, #b8860b); }
+        .bg-velvet-red { background: linear-gradient(45deg, #800020, #d10040); }
+        .bg-peacock-blue { background: linear-gradient(45deg, #008080, #005f73); }
+        .bg-pastel-pink { background: linear-gradient(45deg, #ffb6c1, #ff69b4); }
+
+        .bangle-info {
+            padding: 20px;
+        }
+
+        .bangle-name {
+            font-size: 1.3rem;
+            color: #222222;
+            margin-bottom: 8px;
+        }
+
+        .bangle-design {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: #aa7c11;
+            font-weight: 600;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .bangle-description {
+            color: #666666;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        /* About Section */
+        .about-section {
+            background-color: #f9f9f9;
+            padding: 8px 10%;
+            padding: 60px 10%;
+            text-align: center;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            color: #555555;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #111111;
+            color: #ffffff;
+            text-align: center;
+            padding: 30px;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: #ffd700;
+            text-decoration: none;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+            nav ul {
+                gap: 15px;
+            }
+            .hero h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Invitation / Announcement Bar -->
+    <div class="invitation-bar" id="invitation">
+        ✨ SPECIAL INVITATION: Visit our Store This Weekend & Get 20% Off All Traditional Designs! ✨
+    </div>
+
+    <!-- Header & Navigation Navigation -->
+    <header>
+        <div class="logo">
+            <h1>AURA BANGLES</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#fashion">Fashion</a></li>
+                <li><a href="#collection">Designs</a></li>
+                <li><a href="#about">About Us</a></li>
+                <!-- Clickable Phone Link -->
+                <li><a href="tel:+1234567890" class="contact-btn">📞 Call: +1 (234) 567-890</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Fashion / Hero Section -->
+    <section class="hero" id="fashion">
+        <h2>Embrace Your Elegance</h2>
+        <p>Discover a vibrant world of colors and classic structures. From timeless traditional aesthetics to modern chic fashion trends, find the perfect circle of grace for your wrists.</p>
+    </section>
+
+    <!-- Bangles Showcase / Designs Section -->
+    <section class="collection-section" id="collection">
+        <h3 class="section-title">Our Vibrant Collections</h3>
+        
+        <div class="bangles-grid">
+            
+            <!-- Bangle 1 -->
+            <div class="bangle-card">
+                <div class="bangle-image-placeholder bg-royal-gold">
+                    [ Sparkling Gold Polish ]
+                </div>
+                <div class="bangle-info">
+                    <div class="bangle-design">Traditional Kundan</div>
+                    <h4 class="bangle-name">The Maharaja Kada</h4>
+                    <p class="bangle-description">Exquisite heavy gold-plated bangles embedded with premium imitation stones. Perfect for weddings and grand festive celebrations.</p>
+                </div>
+            </div>
+
+            <!-- Bangle 2 -->
+            <div class="bangle-card">
+                <div class="bangle-image-placeholder bg-velvet-red">
+                    [ Velvet Crimson Matte ]
+                </div>
+                <div class="bangle-info">
+                    <div class="bangle-design">Bridal Chooda</div>
+                    <h4 class="bangle-name">Velvet Romance Set</h4>
+                    <p class="bangle-description">Deep crimson red glass and metal mix bangles wrapped in premium micro-velvet sheen for an incredibly rich texture.</p>
+                </div>
+            </div>
+
+            <!-- Bangle 3 -->
+            <div class="bangle-card">
+                <div class="bangle-image-placeholder bg-peacock-blue">
+                    [ Silk Thread Peacock Hue ]
+                </div>
+                <div class="bangle-info">
+                    <div class="bangle-design">Handwoven Silk Thread</div>
+                    <h4 class="bangle-name">Peacock Symphony</h4>
+                    <p class="bangle-description">Vibrant dual-tone teal blue and emerald silk threads intricately wrapped and decorated with sparkling stone chains.</p>
+                </div>
+            </div>
+
+            <!-- Bangle 4 -->
+            <div class="bangle-card">
+                <div class="bangle-image-placeholder bg-pastel-pink">
+                    [ Pastel Minimalist Matte ]
+                </div>
+                <div class="bangle-info">
+                    <div class="bangle-design">Modern Geometric</div>
+                    <h4 class="bangle-name">Blush Minimalist</h4>
+                    <p class="bangle-description">Sleek, daily-wear lightweight bangles featuring a soft pastel blush finish. Tailored elegantly for contemporary formal wear.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <h3 class="section-title">Our Story</h3>
+        <div class="about-content">
+            <p>At Aura Bangles, we believe that a bangle is more than just jewelry—it is a celebration of dynamic movement, rich heritage, and personal expression. For over a decade, we have designed beautifully colorized wristwear matching every mood, outfit, and cultural occasion. Every design is crafted with care using skin-safe materials to guarantee comfortable all-day elegance.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Aura Bangles Shop. All Rights Reserved. | Need Custom Sizes? <a href="tel:+1234567890">Contact Us Now</a></p>
+    </footer>
+
+</body>
+</html>
